@@ -59,6 +59,8 @@ The total/defensive mapper is a safety net against a *future* silent drift (it d
 
 ### Capturing an authenticated response when the credential only lives in a deployment
 
+> **No longer works as written.** The runtime image is now distroless: it has `node` but no `bash` and no `base64`, so the `railway ssh bash -lc …` command below fails. The steps are kept as the record of how the `commitments` shape was confirmed. A new authed capture needs another way to reach a member JWT, under the same rule: bring the capture to the credential, never the credential to the dev machine.
+
 For an authed endpoint, the capture needs a real member Bearer — and that token may exist **only inside a deployment** (here: a member JWT the bot persisted in its Railway volume `bot.sqlite` after a Discord `/login`; there is no local DB). Don't pull the secret down to the dev machine to use it. Run the **entire capture inside the container**, where both the JWT and the operator key already live, and print only the response body:
 
 ```bash
@@ -86,7 +88,7 @@ Setup gotchas worth remembering so the next run doesn't re-discover them:
 
 - `railway ssh` needs a registered SSH key (`railway ssh keys add` auto-detects from the SSH agent) **and** the host key for `ssh.railway.com` in `known_hosts` (`ssh-keyscan ssh.railway.com >> ~/.ssh/known_hosts`) — otherwise it fails with "Host key verification failed."
 - `railway link -p <project> -e <env>` first; `railway ssh [command]` runs non-interactively (no `--` needed).
-- Pass the script as a **single-line** base64 (`base64 -i file | tr -d '\n'`); a multi-line value breaks the `printf %s '…'` arg. The container had `node` + `bash` + `base64` but **no** `sqlite3`, so read the DB via the app's bundled `better-sqlite3`, not a CLI.
+- Pass the script as a **single-line** base64 (`base64 -i file | tr -d '\n'`); a multi-line value breaks the `printf %s '…'` arg. The container then had `node` + `bash` + `base64` but **no** `sqlite3`, so read the DB via the app's bundled `better-sqlite3`, not a CLI.
 - Redact before committing: the live body carried the member's evidence text, course ids, and hashes. The committed fixture keeps only the **structure + confirmed enum**, with synthetic hex and placeholder evidence — representative and PII-free.
 
 This generalizes: when the only valid credential lives in a running service, bring the capture to the credential (run it in the container) rather than bringing the credential to the capture.

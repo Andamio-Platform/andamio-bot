@@ -12,6 +12,8 @@ Wherever you run it, the bot needs four things:
    holds each member's `discord_id` to alias link and their login token. If you
    lose it, every member has to `/login` again. Set `DB_PATH=./data/bot.sqlite`
    so it lands on the mounted volume.
+   The container runs as a non-root user (uid 65532), so the volume must be
+   writable by that uid.
 3. **A public HTTPS URL** routed to the container. The bot serves the OAuth
    callback at `<url>/callback`, so it must be reachable from a member's browser
    over HTTPS. Set `BOT_CALLBACK_BASE_URL` to this URL (no trailing slash).
@@ -35,8 +37,14 @@ secret, and is fine to commit.
 ## Railway (one worked example)
 
 1. New project, deploy from this GitHub repo. Railway detects the `Dockerfile`.
+   Leave the service's **Start Command** empty: the image's `CMD` starts the
+   bot, and the runtime has no shell or npm, so a start command such as
+   `npm start` cannot run.
 2. Add a **Volume**, mount path `/app/data`. (Configure persistence here in the
    dashboard, not with a `VOLUME` line in the Dockerfile, which Railway rejects.)
+   Railway volumes are not writable by a non-root image, so also set the
+   variable `RAILWAY_RUN_UID=0` on the service; without it the bot cannot
+   create its database and exits on boot.
 3. Set the environment **Variables**: all the required vars. Put
    `ANDAMIO_API_KEY` and `DISCORD_TOKEN` here as Variables (injected at runtime),
    not in any committed file. Do **not** set `PORT`; Railway injects it.
@@ -47,8 +55,8 @@ secret, and is fine to commit.
 ## Other hosts
 
 Fly, Render, a VPS with Docker, or anything else that runs a container works the
-same way: provide the env vars, mount a volume at `/app/data`, expose the
-container over HTTPS, and let the host set `PORT`. The four requirements above
+same way: provide the env vars, mount a volume at `/app/data` that uid 65532
+can write to, expose the container over HTTPS, and let the host set `PORT`. The four requirements above
 are the whole contract.
 
 ## One cross-system step
