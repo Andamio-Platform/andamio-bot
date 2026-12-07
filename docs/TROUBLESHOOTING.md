@@ -13,6 +13,7 @@ Most are Discord setup or the one cross-system allowlist step, not Cardano.
 | A member sees credentials from unrelated communities | `COURSE_DISPLAY_NAMES` is empty (so everything shows) | Set `COURSE_DISPLAY_NAMES` to just the courses you want surfaced; unlisted ones are hidden. Set `SHOW_ALL_COURSES=true` to show everything again |
 | `/available` or `/check` is missing from the slash menu | First boot is still registering, or `GUILD_ID` is wrong | Wait a few seconds, then check the logs for "Registered N guild command(s)" and confirm `GUILD_ID` is your server |
 | Everyone has to `/login` again after a redeploy | The SQLite database was not on a persistent volume | Mount a volume at `/app/data` and set `DB_PATH=./data/bot.sqlite` (see [DEPLOY.md](./DEPLOY.md)) |
+| The bot exits on boot with `SqliteError: unable to open database file` | The volume at `/app/data` is not writable by the container's non-root user (uid 65532) | Make the volume writable by uid 65532. On Railway, set `RAILWAY_RUN_UID=0` on the service (see [DEPLOY.md](./DEPLOY.md)) |
 | The doctor reports a problem you do not understand | A variable is missing or the wrong shape | The message names the variable and what is wrong (it never prints the value). Fix that one and re-run `npm run doctor` |
 
 Still stuck? Ask in the [Andamio Network Discord](https://discord.gg/andamio).

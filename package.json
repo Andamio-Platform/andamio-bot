@@ -24,14 +24,14 @@
   "author": "",
   "license": "Apache-2.0",
   "dependencies": {
-    "better-sqlite3": "^11.8.1",
+    "better-sqlite3": "^13.2.0",
     "discord.js": "^14.14.1",
     "dotenv": "^16.3.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/better-sqlite3": "^7.6.12",
-    "@types/node": "^20.10.5",
+    "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
     "eslint": "^10.16.0",
@@ -44,5 +44,8 @@
     "@typescript-eslint/typescript-estree": {
       "minimatch": "^9.0.7"
     }
+  },
+  "engines": {
+    "node": "26.x"
   }
 }
