@@ -41,8 +41,8 @@
     "vitest": "^4.1.12"
   },
   "overrides": {
-    "@typescript-eslint/typescript-estree": {
-      "minimatch": "^9.0.7"
+    "nodemon": {
+      "minimatch": "^11.0.8"
     }
   }
 }
