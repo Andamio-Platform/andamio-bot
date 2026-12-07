@@ -175,6 +175,7 @@ export function loadFaq(filePath: string | undefined): FaqEntry[] {
   } catch (err) {
     throw new Error(
       `FAQ file at "${filePath}" is not valid JSON: ${(err as Error).message}`,
+      { cause: err },
     );
   }
 

@@ -106,7 +106,7 @@ export function diagnose(env: NodeJS.ProcessEnv = process.env): Finding[] {
   // 4. COURSE_DISPLAY_NAMES, if set, must be a JSON object.
   const cdn = env.COURSE_DISPLAY_NAMES;
   if (isPresent(cdn)) {
-    let ok = false;
+    let ok: boolean;
     try {
       const parsed: unknown = JSON.parse(cdn);
       ok = typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed);

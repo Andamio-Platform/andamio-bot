@@ -92,7 +92,6 @@ export interface AssignmentContent {
 export type CommitmentStatus =
   | 'ACCEPTED'
   | 'CREDENTIAL_CLAIMED'
-  // eslint-disable-next-line @typescript-eslint/ban-types
   | (string & {});
 
 /** One assignment commitment, keyed by course + module. */
