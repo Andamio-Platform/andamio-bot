@@ -37,6 +37,9 @@ secret, and is fine to commit.
 ## Railway (one worked example)
 
 1. New project, deploy from this GitHub repo. Railway detects the `Dockerfile`.
+   Leave the service's **Start Command** empty: the image's `CMD` starts the
+   bot, and the runtime has no shell or npm, so a start command such as
+   `npm start` cannot run.
 2. Add a **Volume**, mount path `/app/data`. (Configure persistence here in the
    dashboard, not with a `VOLUME` line in the Dockerfile, which Railway rejects.)
    Railway volumes are not writable by a non-root image, so also set the
