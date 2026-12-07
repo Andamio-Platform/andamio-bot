@@ -115,7 +115,7 @@ export function renderAnswerEmbed(entry: FaqEntry): EmbedBuilder {
 export async function autocomplete(
   interaction: AutocompleteInteraction,
 ): Promise<void> {
-  let entries: FaqEntry[] = [];
+  let entries: FaqEntry[];
   try {
     entries = loadFaq(loadConfig().faqPath);
   } catch (err) {

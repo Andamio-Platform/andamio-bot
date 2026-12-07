@@ -169,6 +169,7 @@ export function loadMappings(filePath: string): Mappings {
     throw new Error(
       `Could not read role-mappings file at "${filePath}": ` +
         `${(err as Error).message}`,
+      { cause: err },
     );
   }
 
@@ -179,6 +180,7 @@ export function loadMappings(filePath: string): Mappings {
     throw new Error(
       `Role-mappings file at "${filePath}" is not valid JSON: ` +
         `${(err as Error).message}`,
+      { cause: err },
     );
   }
 
